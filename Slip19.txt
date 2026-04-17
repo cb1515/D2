@@ -1,0 +1,63 @@
+//Write a Java Script Program to validate user name and password on onSubmit event
+
+<html>
+<head>
+    <title>User Authentication</title>
+    <script>
+        function validateForm() {
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+            if (username.trim() === "") {
+                alert("Please enter a username.");
+                return false;
+            }
+            if (password.trim() === "") {
+                alert("Please enter a password.");
+                return false;
+            }
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters long.");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <h2>User Authentication</h2>
+    <form onsubmit="return validateForm()">
+        <label for="username">Username:</label><br>
+        <input type="text" id="username" name="username"><br>
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" name="password"><br><br>
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>
+
+
+import nltk
+import re
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize,sent_tokenize
+import matplotlib.pyplot as plt
+from wordcloud import WordCloud
+fnm=(input(" Enter file Name : "))
+fp=open(fnm,"r",encoding='utf-8')
+ct=fp.read()
+print(ct)
+sw=set(stopwords.words("english"))
+print("\n Stopwords..... \n")
+print(sw)
+st=sent_tokenize(ct)
+print("\n Sent Tokens..... \n")
+print(st)
+ft=[]
+for w in st:
+	if w not in sw:
+		ft.append(w)
+print("\n Text After removing Stopwords \n\n",ft)
+wc=WordCloud(collocations=False,background_color="black").generate(ct)
+plt.imshow(wc,interpolation="bilinear")
+plt.axis("off")
+plt.show()
